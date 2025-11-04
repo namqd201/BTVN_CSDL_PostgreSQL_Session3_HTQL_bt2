@@ -1,0 +1,23 @@
+1. Xác định các mối quan hệ giữa các thực thể
+Dưới đây là các mối quan hệ cơ bản và cần thiết để vận hành hệ thống quản lý sinh viên:
+
+Sinh viên - Lớp học phần: Sinh viên đăng ký và học trong Lớp học phần.
+
+Lớp học phần - Giảng viên: Giảng viên phụ trách giảng dạy Lớp học phần.
+
+Lớp học phần - Môn học: Lớp học phần được mở ra để dạy một Môn học cụ thể.
+
+Giảng viên - Môn học: Giảng viên có thể được phân công giảng dạy nhiều Môn học (và ngược lại).
+
+2. Mô tả kiểu liên kết
+
+Sinh viên - Lớp học phầnN - M (Nhiều - Nhiều)
+Lớp học phần - Giảng viênN - 1 (Nhiều - Một)
+Lớp học phần - Môn họcN - 1 (Nhiều - Một)
+Giảng viên - Môn họcM - N (Nhiều - Nhiều)
+
+3. Mô tả ngắn gọn ý nghĩa thực tế của từng mối quan hệ
+Sinh viên - Lớp học phần (N - M): Nhiều Sinh viên có thể đăng ký Nhiều Lớp học phần, và ngược lại, Một Lớp học phần chứa Nhiều Sinh viên. Mối quan hệ này cần một bảng trung gian (Đăng ký) để lưu điểm số.
+Lớp học phần - Giảng viên (N - 1)Nhiều Lớp học phần (khác nhau) có thể do Một Giảng viên phụ trách, nhưng Một Lớp học phần chỉ có Một Giảng viên đứng lớp chính (tại một thời điểm).
+Lớp học phần - Môn học (N - 1)Nhiều Lớp học phần khác nhau (của các kỳ học, các nhóm khác nhau) được mở ra để dạy Một Môn học, nhưng Một Lớp học phần luôn luôn chỉ dạy Một Môn học cụ thể.
+Giảng viên - Môn học (M - N)Nhiều Giảng viên có thể đủ năng lực để dạy Nhiều Môn học, và ngược lại, Một Môn học có thể được dạy bởi Nhiều Giảng viên (khác nhau). Mối quan hệ này cần một bảng trung gian (Phân công giảng dạy).
